@@ -1,8 +1,8 @@
 const express = require('express');
 const router = express.Router();
-const { Contest } = require('./db');
-const { authenticateToken, requireRole } = require('./middleware/auth');
-const { contestSchema } = require('./schemas');
+const { Contest } = require('../db');
+const { authenticateToken, requireRole } = require('../middleware/auth');
+const { contestSchema } = require('../schemas');
 
 router.post('/', authenticateToken, requireRole(['creator']), async (req, res) => {
     const result = contestSchema.safeParse(req.body);
@@ -41,3 +41,5 @@ router.post('/', authenticateToken, requireRole(['creator']), async (req, res) =
         res.status(500).json({ "success": false, "data": null, "error": "SERVER_ERROR" });
     }
 })
+
+module.exports = router;

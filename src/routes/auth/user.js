@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
-const { signupSchema} = require('../schemas');
-const { User } = require('../db');
+const { signupSchema} = require('../../schemas');
+const { User } = require('../../db');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
@@ -87,3 +87,5 @@ router.post('/login', async (req, res) => {
         "error": null
     }) 
 });
+
+module.exports = router;

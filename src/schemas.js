@@ -8,7 +8,7 @@ const signupSchema = zod.object({
         message: "Please enter your full name (first and last name)"}),
     email: zod.email(),
     password: zod.string().min(6),
-    role: z.enum(['creator', 'contestee'])
+    role: zod.enum(['creator', 'contestee'])
 });
 
 const loginSchema = zod.object({
@@ -20,7 +20,7 @@ const contestSchema = zod.object({
     title: zod.string().min(5),
     description: zod.string().min(10),
     start_time: zod.string().refine((value) => !isNaN(Date.parse(value))),
-    endTime: z.string().refine((value) => !isNaN(Date.parse(value)))
+    endTime: zod.string().refine((value) => !isNaN(Date.parse(value)))
 
 })
 
